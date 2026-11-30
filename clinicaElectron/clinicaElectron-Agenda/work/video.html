@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agenda brag</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f3f7fc; }
+  #app { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  #app img { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<!-- Solo la grabación de la app. Los letreros y el cierre los dibuja el estudio:
+     estudio/clinicaElectron/clinicaElectron-Agenda.jsx -->
+<div id="app"><img id="a"><img id="b"></div>
+<script src="rec/frames.js"></script>
+<script src="edl.js"></script>
+<script>
+const { SEGS, OUTRO, segAt, recAt } = EDL;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function frameFile(r) { let lo = 0, hi = REC.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (REC[m] <= r) lo = m; else hi = m - 1; } return 'rec/' + String(lo).padStart(5, '0') + '.jpg'; }
+async function setImg(el, src) { if (el.getAttribute('src') !== src) { el.src = src; await el.decode(); } }
+
+window.ready = document.fonts.ready;
+
+window.render = async function (t) {
+  // grabación, con un fundido corto en cada corte
+  const s = segAt(t), i = SEGS.indexOf(s);
+  await setImg($('a'), frameFile(recAt(t)));
+  const p = (t - s.v0) / 0.2;
+  if (i > 0 && p < 1 && t < OUTRO) {
+    await setImg($('b'), frameFile(recAt(s.v0 - 0.001)));
+    $('b').style.opacity = 1 - ease(p);
+  } else $('b').style.opacity = 0;
+
+  // al llegar al cierre la app se aleja y se desenfoca; el cierre (Remotion) entra encima
+  const q = (t - OUTRO) / 0.7, app = $('app');
+  app.style.opacity = 1 - ease(q);
+  app.style.transform = `scale(${1 - 0.06 * ease(q)})`;
+  app.style.filter = q > 0 ? `blur(${8 * ease(q)}px)` : 'none';
+};
+</script>
+</body>
+</html>

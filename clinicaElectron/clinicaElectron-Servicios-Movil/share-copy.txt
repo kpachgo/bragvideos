@@ -1,0 +1,10 @@
+Escríbelo una vez, úsalo en toda la clínica. 🦷
+
+En mi app de escritorio para clínicas dentales, cada servicio se crea una sola vez con su precio:
+⌨️ Al agendar, escribes "Blan" y se completa "Blanqueamiento dental"
+💵 Al cobrar, el paciente ya viene elegido y el servicio trae su precio
+📊 Y como todo se llama igual, las búsquedas y el reporte del mes por tratamiento salen exactos
+
+Ser ordenado ahorra tiempo todos los días.
+
+#odontologia #clinicadental #software #electron

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lotifi modulos</title>
+<link href="bootstrap.min.css" rel="stylesheet">
+<link href="pages.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html, body { margin: 0; background: #f4f7fc; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f4f7fc; }
+  .layer { position: absolute; inset: 0; }
+  .app { position: absolute; left: 0; top: 0; transform-origin: 0 0; min-height: 1400px; }
+  .reveal-up { opacity: 1; }
+
+  /* dashboard (index.html) */
+  #dashLayer { background: #f3f7ff; }
+  #dashApp { width: 1280px; background: radial-gradient(circle at 12% 8%, #e8f1ff 0, var(--idx-bg) 38%), linear-gradient(180deg, #f7faff 0%, #f2f6ff 100%); }
+  #dashApp .container { max-width: 1140px; }
+  #dashApp .navbar .container-fluid { padding: 0 44px; }
+  #dashApp .dashboard-hero::before { transform: scale(var(--pulse, 1)); }
+  #dashApp .dashboard-card .card-body { padding: 1.1rem 1rem; }
+
+  /* tour composition */
+  #tour { background: radial-gradient(circle at 18% 20%, #eef4ff 0%, #f6f7fb 45%, #eef1f8 100%); }
+  #railHead { position: absolute; left: 120px; top: 92px; font-size: 20px; font-weight: 700; letter-spacing: 6px; color: #0f172a; }
+  #railHead span { color: #64748b; font-weight: 500; letter-spacing: 2px; margin-left: 10px; }
+  #rail { position: absolute; left: 100px; top: 236px; width: 480px; }
+  #pill { position: absolute; left: 0; right: 0; height: 74px; border-radius: 18px; background: #fff;
+    box-shadow: 0 14px 30px rgba(15,23,42,.1), 0 0 0 1px rgba(15,23,42,.05); }
+  #pill::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 2px; background: #0a4ecb; }
+  .mod { position: relative; height: 74px; margin-bottom: 8px; display: flex; align-items: center; gap: 18px; padding: 0 24px;
+    font-size: 32px; font-weight: 700; letter-spacing: -.4px; color: #94a3b8; }
+  .mod .em { font-size: 34px; width: 44px; text-align: center; }
+  #line { position: absolute; left: 124px; top: 770px; width: 470px; }
+  #count { font-size: 18px; font-weight: 700; letter-spacing: 3px; color: #0a4ecb; margin-bottom: 12px; }
+  #lineText { font-size: 44px; font-weight: 700; line-height: 1.12; letter-spacing: -.8px; color: #0f172a; }
+  #win { position: absolute; left: 640px; top: 90px; width: 1180px; height: 900px; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(15,23,42,.18), 0 0 0 1px rgba(15,23,42,.06); background: #f4f7fc; }
+  .screen { position: absolute; inset: 0; }
+  .screen .app { width: 1100px; }
+  .bg-cliente { background: radial-gradient(circle at 10% 10%, #eef4ff 0%, var(--cliente-bg) 40%); }
+  .bg-lot { background: var(--lot-bg, #f4f7fc); }
+  .bg-ct { background: var(--ct-bg, #f4f7fc); }
+  .bg-pg { background: radial-gradient(circle at 12% 8%, #eaf2ff 0, var(--pg-bg) 42%); }
+  .bg-dg { background: var(--dg-bg, #f4f7fc); }
+  .bg-rp { background: var(--rp-bg, #f4f7fc); }
+  .is-focus { border-color: #0a4ecb !important; box-shadow: 0 0 0 0.2rem rgba(10,78,203,0.14) !important; }
+  .flash { background-color: #e8f7ee !important; border-color: #198754 !important; }
+
+  /* caption pill (dashboard) */
+  #caption { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; justify-content: center; z-index: 80; }
+  #caption span { background: rgba(15,23,42,0.94); color: #fff; font-size: 46px; font-weight: 700; padding: 20px 40px; border-radius: 22px; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
+  #caption em { font-style: normal; color: #93c5fd; }
+
+  /* hook / outro */
+  .dark { background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .dark::before { content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(59,130,246,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(59,130,246,0.13) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 75%); }
+  .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; left: 50%; top: 50%; margin: -450px 0 0 -450px;
+    background: radial-gradient(circle, rgba(10,78,203,0.45) 0%, rgba(10,78,203,0) 65%); }
+  .hl { position: relative; font-size: 112px; font-weight: 800; letter-spacing: -2.5px; line-height: 1.1; text-align: center; }
+  .hl span { color: #60a5fa; }
+  #outroBrand { position: relative; font-size: 180px; font-weight: 800; letter-spacing: 6px; line-height: 1; }
+  #outroBrand span { color: #3b82f6; }
+  #outroMods { position: relative; display: flex; gap: 22px; margin-top: 44px; font-size: 30px; font-weight: 600; color: #cbd5e1; }
+  #outroMods div { opacity: 0; }
+  #outroTag { position: relative; font-size: 56px; font-weight: 700; color: #fff; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== DASHBOARD ===== -->
+  <div class="layer" id="dashLayer">
+    <div class="app" id="dashApp">
+      <div class="nav-slot" data-active=""></div>
+      <div class="container mt-5">
+        <div class="d-flex flex-row justify-content-between align-items-center mb-4 dashboard-hero reveal-up">
+          <div><h3 class="mb-1 fw-bold">Panel principal</h3><div class="text-muted small">Bienvenido a LOTIFI • <span>martes, 13 de octubre de 2026</span></div></div>
+          <div class="d-flex gap-2"><a class="btn btn-outline-dark btn-sm">+ Nuevo contrato</a><a class="btn btn-dark btn-sm">Registrar pago</a></div>
+        </div>
+        <div class="row g-4 mb-5 dashboard-grid" id="dashGrid"></div>
+      </div>
+    </div>
+    <div id="caption"><span>Seis módulos. <em>Un solo panel.</em></span></div>
+  </div>
+
+  <!-- ===== TOUR ===== -->
+  <div class="layer" id="tour">
+    <div id="railHead">LOTIFI<span>Módulos</span></div>
+    <div id="rail"><div id="pill"></div></div>
+    <div id="line"><div id="count"></div><div id="lineText"></div></div>
+    <div id="win">
+
+      <!-- 1. cliente.html -->
+      <div class="screen bg-cliente" id="s0"><div class="app bg-cliente">
+        <div class="nav-slot" data-active="Clientes"></div>
+        <div class="container-fluid px-4 mt-4">
+          <div class="cliente-hero"><h4 class="cliente-title">Registro de Cliente</h4><p class="cliente-subtitle">Completa la informacion basica del cliente para habilitar contratos y pagos.</p></div>
+          <div class="mt-4">
+            <h5>Listado de Clientes</h5>
+            <div class="row mb-3"><div class="col-5"><input type="text" class="form-control" placeholder="Buscar cliente por nombre..."></div></div>
+            <div class="card cliente-card"><div class="card-body p-0">
+              <table class="table table-striped mb-0"><thead class="table-dark"><tr><th>ID</th><th>Nombre</th><th>DUI</th><th>Telefono</th><th>Acciones</th></tr></thead>
+              <tbody class="rows">
+                <tr><td>58</td><td>Ana Sofía Martínez Rivas</td><td>04812376-5</td><td>7712-4590</td><td></td></tr>
+                <tr><td>57</td><td>Carlos Eduardo Pérez López</td><td>03917254-8</td><td>7034-8821</td><td></td></tr>
+                <tr><td>56</td><td>María José Hernández Cruz</td><td>05261938-2</td><td>7590-3376</td><td></td></tr>
+                <tr><td>55</td><td>José Luis Martínez Flores</td><td>02748613-9</td><td>6123-4407</td><td></td></tr>
+                <tr><td>54</td><td>Rosa Elena Ramírez Díaz</td><td>04120597-1</td><td>7845-2290</td><td></td></tr>
+              </tbody></table>
+            </div></div>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- 2. lotificaciones.html -->
+      <div class="screen bg-lot" id="s1"><div class="app bg-lot">
+        <div class="nav-slot" data-active="Lotificaciones"></div>
+        <div class="container-fluid px-4 mt-4">
+          <div class="lot-hero"><h4 class="lot-title">Lotificaciones</h4><p class="lot-subtitle">Gestiona lotificaciones, poligonos y lotes desde un solo panel.</p></div>
+          <div class="lot-toolbar"><span class="lot-chip">Catalogo de proyectos</span><button class="btn btn-primary lot-btn-primary">Nueva Lotificacion</button></div>
+          <div class="card lot-card"><div class="card-body p-0"><div class="lot-table-wrap">
+            <table class="table table-striped mb-0"><thead class="table-dark"><tr><th>ID</th><th>Nombre</th><th>Ubicacion</th><th>Acciones</th></tr></thead>
+            <tbody class="rows">
+              <tr><td>1</td><td>Residencial Las Brisas</td><td>Santa Tecla, La Libertad</td><td><button class="btn btn-sm btn-secondary">Ver</button></td></tr>
+              <tr><td>2</td><td>Lotificación El Mirador</td><td>San Juan Opico, La Libertad</td><td><button class="btn btn-sm btn-secondary">Ver</button></td></tr>
+              <tr><td>3</td><td>Villas del Valle</td><td>Nejapa, San Salvador</td><td><button class="btn btn-sm btn-secondary">Ver</button></td></tr>
+            </tbody></table>
+          </div></div></div>
+        </div>
+      </div></div>
+
+      <!-- 3. contratos.html -->
+      <div class="screen bg-ct" id="s2"><div class="app bg-ct">
+        <div class="nav-slot" data-active="Contratos"></div>
+        <div class="container-fluid px-4 mt-4">
+          <div class="ct-hero"><h4 class="ct-title">Contratos</h4><p class="ct-subtitle">Busca cliente, revisa contratos existentes y crea nuevos planes de financiamiento.</p></div>
+          <div class="card ct-card"><div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">Crear Nuevo Contrato</h5><span class="badge text-bg-primary">Cuota automatica PMT</span></div>
+            <span class="ct-section">Financiamiento</span>
+            <div class="row mb-3">
+              <div class="col-6">
+                <label class="form-label">Tipo de Financiamiento</label>
+                <div class="form-check"><input class="form-check-input" type="radio" checked><label class="form-check-label">Interes sobre saldo (amortizacion mensual)</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio"><label class="form-check-label">Penalizacion fija por cuota vencida</label></div>
+              </div>
+              <div class="col-3"><label class="form-label">Tasa Interes Anual (%)</label><input type="text" class="form-control" value="16"></div>
+              <div class="col-3"><label class="form-label">Dias de Gracia</label><input type="text" class="form-control" value="0"></div>
+            </div>
+            <span class="ct-section">Parametros Financieros</span>
+            <div class="row mb-2 g-3">
+              <div class="col-4"><label class="form-label">Precio Base del Lote</label><input type="text" id="precioTotal" class="form-control"></div>
+              <div class="col-4"><label class="form-label">Prima</label><input type="text" id="prima" class="form-control"></div>
+              <div class="col-4"><label class="form-label">Monto Financiado</label><input type="text" id="montoFinanciado" class="form-control" disabled></div>
+              <div class="col-4"><label class="form-label">Plazo (meses)</label><input type="text" id="plazoMeses" class="form-control"></div>
+              <div class="col-4"><label class="form-label">Cuota Mensual</label><input type="text" id="cuotaMensual" class="form-control" readonly></div>
+              <div class="col-4"><label class="form-label">Precio Final (con intereses)</label><input type="text" id="precioFinal" class="form-control" disabled></div>
+            </div>
+          </div></div>
+        </div>
+      </div></div>
+
+      <!-- 4. pagos.html -->
+      <div class="screen bg-pg" id="s3"><div class="app bg-pg">
+        <div class="nav-slot" data-active="Pagos"></div>
+        <div class="container-fluid px-4 mt-4">
+          <div class="pg-hero"><h4 class="pg-title">Pagos</h4><p class="pg-subtitle">Busca cliente o codigo de lote, revisa estado de cuenta y registra pagos individuales o multiples con calculo financiero automatico.</p></div>
+          <div class="card pg-card"><div class="card-body">
+            <span class="pg-section">Pago Rapido por Codigo de Lote</span>
+            <div class="row g-2 align-items-center">
+              <div class="col-4"><label class="form-label mb-1">Codigo de lote</label><input type="text" class="form-control" value="001A1"><div class="form-text">Formato: 001A1 (Lotificacion + Poligono + Lote)</div></div>
+              <div class="col-2 d-grid"><button class="btn btn-primary pg-btn-primary">Buscar</button></div>
+            </div>
+            <div class="mt-3"><hr class="my-2"><p class="mb-1"><strong>Cliente:</strong> Ana Sofía Martínez Rivas</p><span class="badge bg-success">Contrato activo encontrado</span></div>
+          </div></div>
+          <div class="card pg-card"><div class="card-body">
+            <span class="pg-section">Estado de Cuenta</span>
+            <div class="pg-table-wrap"><table class="table table-bordered table-sm">
+              <thead><tr><th>Cuota/Rango</th><th>Vence</th><th>Cuota</th><th>Cargos</th><th>Estado</th><th>Total</th><th>Accion</th></tr></thead>
+              <tbody class="rows"><tr><td>7</td><td>05/10/2026</td><td>$150.00<div class="small text-muted">Cuota base: $150.00</div></td><td>$10.00</td>
+                <td><span class="badge bg-danger" id="badgeAtrasada">atrasada</span></td><td class="fw-semibold">$160.00</td><td><button class="btn btn-sm btn-success">Pagar</button></td></tr></tbody>
+            </table></div>
+          </div></div>
+        </div>
+      </div></div>
+
+      <!-- 5. deudores.html -->
+      <div class="screen bg-dg" id="s4"><div class="app bg-dg">
+        <div class="nav-slot" data-active="Deudores"></div>
+        <div class="container-fluid px-4 mt-4">
+          <div class="dg-hero"><h4 class="dg-title">Clientes en Mora</h4><p class="dg-subtitle">Listado de clientes con cuotas vencidas y pendientes de pago.</p></div>
+          <div class="card dg-card"><div class="card-body">
+            <span class="dg-section">Filtros</span>
+            <div class="row g-3">
+              <div class="col-5"><label class="form-label">Buscar Cliente</label><input type="text" class="form-control" placeholder="Nombre o apellido"></div>
+              <div class="col-4"><label class="form-label">Lotificacion</label><select class="form-select"><option>Todas</option></select></div>
+              <div class="col-3 d-grid align-self-end"><button class="btn btn-primary dg-btn-primary">Buscar</button></div>
+            </div>
+          </div></div>
+          <div class="card dg-card"><div class="card-body">
+            <span class="dg-section">Clientes con Mora</span>
+            <div class="dg-table-wrap"><table class="table table-bordered table-sm align-middle table-striped" style="font-size:.84rem">
+              <thead><tr><th>Cliente</th><th>Lotificacion</th><th>Lote</th><th class="text-center">Tipo</th><th class="text-center">Cuotas Vencidas</th><th class="text-end">Valor Cuota</th><th class="text-end">Total Cuotas Vencidas</th><th class="text-center">Dias Atraso</th><th class="text-end">Monto en Mora</th><th class="text-end">Total</th></tr></thead>
+              <tbody class="rows">
+                <tr><td>Carlos Eduardo Pérez López</td><td>Residencial Las Brisas</td><td>001A4</td><td><span class="badge bg-primary">Interés</span></td><td class="text-center">3</td><td class="text-end">$234.27</td><td class="text-end">$702.81</td><td class="text-center">74</td><td class="text-end text-danger fw-bold">$23.11</td><td class="text-end fw-bold">$725.92</td></tr>
+                <tr><td>Rosa Elena Ramírez Díaz</td><td>Villas del Valle</td><td>003B2</td><td><span class="badge bg-info text-dark">Penalización</span></td><td class="text-center">2</td><td class="text-end">$180.00</td><td class="text-end">$360.00</td><td class="text-center">41</td><td class="text-end text-danger fw-bold">$100.00</td><td class="text-end fw-bold">$460.00</td></tr>
+                <tr><td>Fernando Martínez Ortiz</td><td>Lotificación El Mirador</td><td>002A7</td><td><span class="badge bg-primary">Interés</span></td><td class="text-center">1</td><td class="text-end">$150.00</td><td class="text-end">$150.00</td><td class="text-center">12</td><td class="text-end text-danger fw-bold">$0.80</td><td class="text-end fw-bold">$150.80</td></tr>
+              </tbody>
+            </table></div>
+          </div></div>
+        </div>
+      </div></div>
+
+      <!-- 6. reportes.html -->
+      <div class="screen bg-rp" id="s5"><div class="app bg-rp">
+        <div class="nav-slot" data-active="Reportes"></div>
+        <div class="container-fluid px-4 my-4">
+          <div class="rp-hero"><h4 class="rp-title">Reportes</h4><p class="rp-subtitle">Filtra contratos, revisa resumen financiero y consulta detalle por cliente.</p></div>
+          <div class="card rp-card"><div class="card-body">
+            <span class="rp-section">Filtros de Reporte</span>
+            <div class="row g-3 align-items-end">
+              <div class="col-3"><label class="form-label">Cliente</label><input type="text" class="form-control" placeholder="Nombre o DUI"></div>
+              <div class="col-2"><label class="form-label">Codigo de lote</label><input type="text" class="form-control" placeholder="Ej: 001A1"></div>
+              <div class="col-2"><label class="form-label">Desde</label><input type="text" class="form-control" value="01/01/2026"></div>
+              <div class="col-2"><label class="form-label">Hasta</label><input type="text" class="form-control" value="13/10/2026"></div>
+              <div class="col-2"><label class="form-label">Estado</label><select class="form-select"><option>Todos</option></select></div>
+              <div class="col-1 d-grid"><button class="btn rp-btn-primary w-100">Buscar</button></div>
+            </div>
+          </div></div>
+          <div class="row g-3 mb-3 mt-1">
+            <div class="col-3"><div class="card rp-summary-card text-center"><div class="card-body"><small class="rp-summary-label">Total Pagado</small><h5 class="rp-summary-value" data-to="48250" data-money="1">$0.00</h5></div></div></div>
+            <div class="col-3"><div class="card rp-summary-card text-center"><div class="card-body"><small class="rp-summary-label">Total Pendiente</small><h5 class="rp-summary-value" data-to="132600" data-money="1">$0.00</h5></div></div></div>
+            <div class="col-3"><div class="card rp-summary-card text-center"><div class="card-body"><small class="rp-summary-label">Contratos</small><h5 class="rp-summary-value" data-to="24">0</h5></div></div></div>
+            <div class="col-3"><div class="card rp-summary-card text-center"><div class="card-body"><small class="rp-summary-label">Cuotas en Mora</small><h5 class="rp-summary-value is-danger" data-to="7">0</h5></div></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ===== HOOK ===== -->
+  <div class="layer dark" id="hook">
+    <div class="glow" id="hookGlow"></div>
+    <div class="hl"><div id="h1">Tu lotificadora,</div><div id="h2"><span>en seis módulos.</span></div></div>
+  </div>
+
+  <!-- ===== OUTRO ===== -->
+  <div class="layer dark" id="outro">
+    <div class="glow" id="outroGlow"></div>
+    <div id="outroBrand">LOTI<span>FI</span></div>
+    <div id="outroMods"></div>
+    <div id="outroTag">Tu lotificadora, completa.</div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (p) => 1 - Math.pow(1 - p, 3);
+const eio = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+const typed = (s, u, a, step) => u < a ? '' : s.slice(0, clamp(Math.floor((u - a) / step) + 1, 0, s.length));
+
+// The six modules exactly as the dashboard cards name them (index.html).
+const MODS = [
+  ['👥', 'Clientes', 'Registra una vez, <em>úsalo siempre.</em>'],
+  ['🏘️', 'Lotificaciones', 'Lotificaciones, polígonos <em>y lotes.</em>'],
+  ['📄', 'Contratos', 'Cuota calculada <em>al instante.</em>'],
+  ['💰', 'Pagos', 'La mora ya viene <em>calculada.</em>'],
+  ['⚠️', 'Deudores', 'Quién debe, <em>y cuánto.</em>'],
+  ['📊', 'Reportes', 'Resumen financiero <em>en un vistazo.</em>'],
+];
+const T0 = 5.0, BEAT = 2.1, TOUR_END = T0 + BEAT * 6; // 17.6
+const S0 = 1180 / 1100;
+
+// Static markup built once: navbars, dashboard cards, rail, outro list.
+function navbar(active) {
+  const links = MODS.map(([, n]) => `<li class="nav-item"><a class="nav-link${n === active ? ' active' : ''}">${n}</a></li>`).join('');
+  return `<nav class="navbar navbar-expand-lg navbar-dark bg-dark"><div class="container-fluid"><a class="navbar-brand">LOTIFI</a>
+    <div class="collapse navbar-collapse show"><ul class="navbar-nav ms-auto">${links}</ul></div></div></nav>`;
+}
+document.querySelectorAll('.nav-slot').forEach((el) => { el.outerHTML = navbar(el.dataset.active); });
+$('dashGrid').innerHTML = MODS.map(([e, n]) => `<div class="col-4"><div class="card shadow-sm text-center h-100 dashboard-card reveal-up"><div class="card-body d-flex flex-column justify-content-center"><div class="display-4 mb-3">${e}</div><h5 class="fw-bold">${n}</h5></div></div></div>`).join('');
+$('rail').insertAdjacentHTML('beforeend', MODS.map(([e, n], i) => `<div class="mod" id="m${i}"><span class="em">${e}</span>${n}</div>`).join(''));
+$('outroMods').innerHTML = MODS.map(([e, n]) => `<div>${e} ${n}</div>`).join('');
+
+// Contract math: same PMT formula as frontend/js/contratos.js.
+const PRECIO = 12000, PRIMA = 1200, PLAZO = 72, TASA = 16;
+const MONTO = PRECIO - PRIMA, TM = TASA / 100 / 12, F = Math.pow(1 + TM, PLAZO);
+const CUOTA = Number((MONTO * ((TM * F) / (F - 1))).toFixed(2));
+const FINAL = (CUOTA * PLAZO + PRIMA).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function rowsIn(screen, u, start = 0.25, gap = 0.14) {
+  [...screen.querySelectorAll('.rows tr')].forEach((tr, i) => {
+    const p = eo(prog(u, start + i * gap, start + i * gap + 0.3));
+    tr.style.opacity = p; tr.style.transform = `translateY(${8 * (1 - p)}px)`;
+  });
+}
+
+function render(t) {
+  // ---- hook ----
+  $('hook').style.display = t < 2.5 ? 'flex' : 'none';
+  $('hook').style.opacity = 1 - prog(t, 2.25, 2.5);
+  const a = eo(prog(t, 0.1, 0.5)), b = eo(prog(t, 0.35, 0.75));
+  $('h1').style.opacity = a; $('h1').style.transform = `translateY(${28 * (1 - a)}px)`;
+  $('h2').style.opacity = b; $('h2').style.transform = `translateY(${28 * (1 - b)}px)`;
+  document.querySelector('.hl').style.transform = `scale(${lerp(1, 1.04, prog(t, 0, 2.5))})`;
+  $('hookGlow').style.transform = `scale(${1 + 0.08 * Math.sin(t * 2.2)})`;
+
+  // ---- dashboard ----
+  $('dashLayer').style.display = t >= 2.3 && t < 5.05 ? 'block' : 'none';
+  const dOut = prog(t, 4.75, 5.0);
+  $('dashLayer').style.opacity = prog(t, 2.35, 2.6) * (1 - dOut);
+  const ds = lerp(1.5, 1.56, eio(prog(t, 2.4, 5.0))) * (1 + 0.03 * eo(dOut));
+  $('dashApp').style.transform = `scale(${ds}) translate(${-(1280 - 1920 / ds) / 2}px, 0px)`;
+  document.querySelectorAll('#dashApp .reveal-up').forEach((el, i) => {
+    const s = 2.5 + Math.min(i * 0.085, 0.52), p = eo(prog(t, s, s + 0.42));
+    el.style.opacity = p; el.style.transform = `translateY(${10 * (1 - p)}px)`;
+  });
+  document.querySelector('#dashApp .dashboard-hero').style.setProperty('--pulse', 1.03 + 0.07 * Math.sin(t * 1.08));
+  const ci = eo(prog(t, 2.9, 3.1)), co = prog(t, 4.6, 4.78);
+  $('caption').style.opacity = ci * (1 - co); $('caption').style.transform = `translateY(${14 * (1 - ci)}px)`;
+
+  // ---- tour ----
+  $('tour').style.display = t >= 4.9 && t < 17.85 ? 'block' : 'none';
+  $('tour').style.opacity = prog(t, 4.95, 5.2);
+  const idx = clamp(Math.floor((t - T0) / BEAT), 0, 5);
+  const u = t - (T0 + idx * BEAT);
+  const head = eo(prog(t, 5.0, 5.4));
+  $('railHead').style.opacity = head;
+  // rail: pill glides to the active item
+  const itemY = (i) => i * 82;
+  const py = idx === 0 ? 0 : lerp(itemY(idx - 1), itemY(idx), eio(prog(u, 0, 0.35)));
+  $('pill').style.top = `${py}px`;
+  $('pill').style.opacity = eo(prog(t, 5.05, 5.35));
+  MODS.forEach((_, i) => {
+    const m = $('m' + i);
+    const on = i === idx ? eo(prog(u, 0.1, 0.35)) : (i === idx - 1 ? 1 - eo(prog(u, 0, 0.2)) : 0);
+    const r = Math.round(lerp(148, 15, on)), g = Math.round(lerp(163, 23, on)), bb = Math.round(lerp(184, 42, on));
+    m.style.color = `rgb(${r},${g},${bb})`;
+    const ri = eo(prog(t, 5.0 + i * 0.05, 5.3 + i * 0.05));
+    m.style.opacity = ri; m.style.transform = `translateX(${-14 * (1 - ri)}px)`;
+  });
+  const li = eo(prog(u, 0.12, 0.4)), lo = idx < 5 ? prog(u, BEAT - 0.18, BEAT) : prog(t, 17.4, 17.6);
+  $('count').textContent = `0${idx + 1} / 06`;
+  $('lineText').innerHTML = MODS[idx][2];
+  $('line').style.opacity = li * (1 - lo);
+  $('line').style.transform = `translateY(${14 * (1 - li)}px)`;
+  [...$('lineText').querySelectorAll('em')].forEach((e) => { e.style.fontStyle = 'normal'; e.style.color = '#0a4ecb'; });
+
+  // screens: old out, new slides in
+  for (let i = 0; i < 6; i++) {
+    const s = $('s' + i), ui = t - (T0 + i * BEAT);
+    const vis = ui >= -0.01 && (i === 5 ? t < 17.85 : ui < BEAT);
+    s.style.display = vis ? 'block' : 'none';
+    if (!vis) continue;
+    const pin = eo(prog(ui, 0, 0.32)), pout = i < 5 ? prog(ui, BEAT - 0.16, BEAT) : 0;
+    s.style.opacity = pin * (1 - pout);
+    s.style.transform = `translateY(${30 * (1 - pin)}px)`;
+    const sc = S0 * (1 + 0.025 * prog(ui, 0, BEAT));
+    s.querySelector('.app').style.transform = `scale(${sc}) translate(${-(1100 - 1180 / sc) / 2}px, 0px)`;
+    rowsIn(s, ui);
+  }
+  // contratos: type price, prima, plazo -> PMT cuota
+  {
+    const v = t - (T0 + 2 * BEAT);
+    const set = (id, val, focus) => { $(id).value = val; $(id).classList.toggle('is-focus', !!focus); };
+    set('precioTotal', typed('12000.00', v, 0.3, 0.045), v >= 0.25 && v < 0.75);
+    set('prima', typed('1200.00', v, 0.72, 0.04), v >= 0.7 && v < 1.05);
+    set('montoFinanciado', v >= 1.05 ? MONTO.toFixed(2) : '');
+    set('plazoMeses', typed('72', v, 1.12, 0.08), v >= 1.08 && v < 1.35);
+    set('cuotaMensual', v >= 1.35 ? CUOTA.toFixed(2) : '');
+    set('precioFinal', v >= 1.42 ? FINAL : '');
+    $('cuotaMensual').classList.toggle('flash', v >= 1.35 && v < 2.0);
+  }
+  // pagos: badge pulse
+  { const v = t - (T0 + 3 * BEAT), p = prog(v, 0.8, 1.2); $('badgeAtrasada').style.boxShadow = `0 0 0 ${8 * p}px rgba(220,53,69,${0.45 * (1 - p)})`; }
+  // reportes: KPIs count up
+  {
+    const v = t - (T0 + 5 * BEAT);
+    document.querySelectorAll('#s5 .rp-summary-value').forEach((h, i) => {
+      const p = eo(prog(v, 0.35 + i * 0.08, 1.25 + i * 0.08)), val = +h.dataset.to * p;
+      h.textContent = h.dataset.money ? '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : String(Math.round(val));
+    });
+  }
+
+  // ---- outro ----
+  $('outro').style.display = t >= 17.5 ? 'flex' : 'none';
+  $('outro').style.opacity = prog(t, 17.5, 17.8);
+  const ob = eo(prog(t, 17.75, 18.1)), ot = eo(prog(t, 18.05, 18.4));
+  $('outroBrand').style.opacity = ob; $('outroBrand').style.transform = `translateY(${30 * (1 - ob)}px) scale(${lerp(1, 1.04, prog(t, 17.75, 20))})`;
+  [...$('outroMods').children].forEach((d, i) => { const p = eo(prog(t, 17.9 + i * 0.06, 18.2 + i * 0.06)); d.style.opacity = p; d.style.transform = `translateY(${12 * (1 - p)}px)`; });
+  $('outroTag').style.opacity = ot; $('outroTag').style.transform = `translateY(${18 * (1 - ot)}px)`;
+  $('outroGlow').style.transform = `scale(${1 + 0.08 * Math.sin(t * 2.2)})`;
+}
+
+window.ready = (async () => { await document.fonts.ready; render(0); return true; })();
+window.render = render;
+</script>
+</body>
+</html>

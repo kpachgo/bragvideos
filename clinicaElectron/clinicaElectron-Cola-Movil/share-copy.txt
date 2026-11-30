@@ -1,0 +1,9 @@
+Del mostrador al consultorio, sin gritar nombres. 🦷
+
+La vista En Cola de mi app de escritorio para clínicas dentales:
+✅ Marcas al paciente como presente y lo mandas a la cola con un clic
+👩‍⚕️ Le asignas su doctor
+🔄 Cambias el tratamiento en la Agenda y la cola se actualiza sola (y al revés)
+☑️ Lo atiendes con un clic y la sala de espera queda en orden
+
+#odontologia #clinicadental #software #electron

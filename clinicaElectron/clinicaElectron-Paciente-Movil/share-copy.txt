@@ -1,0 +1,9 @@
+Sin archiveros ni carpetas: su historia, en un clic. 🦷
+
+En mi app de escritorio para clínicas dentales, desde la Agenda abres el expediente completo del paciente:
+⚠️ Sus alergias saltan como aviso antes de atender
+📝 Lo que quedó pendiente para la próxima cita, a la vista
+🦷 Su odontograma, con lo que se hizo y lo que falta
+🩻 Radiografías y citas con lo que debe, en el mismo lugar
+
+#odontologia #clinicadental #software #electron

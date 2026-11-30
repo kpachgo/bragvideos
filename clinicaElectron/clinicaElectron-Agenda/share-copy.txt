@@ -1,0 +1,1 @@
+Agendar con autocompletado, mover una cita a otro día sin volver a escribirla, marcar a quién llamaste y quién ya llegó, cancelar, borrar y buscar en segundos. Y además: vista del mes, posibles inasistencias, resumen del día y reportes. Toda la agenda de una clínica dental, en una sola app de escritorio.

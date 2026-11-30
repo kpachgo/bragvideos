@@ -1,0 +1,1 @@
+Clientes, lotificaciones, contratos con cuota PMT automática, pagos con la mora ya calculada, deudores y reportes: los seis módulos de LOTIFI para llevar una lotificadora completa, de punta a punta.

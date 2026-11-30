@@ -1,0 +1,1 @@
+Tu agenda, en números: el mes coloreado por carga de citas, quién no vino, el resumen del día y reportes por semana y mes. Decide con datos.

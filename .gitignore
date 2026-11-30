@@ -1,0 +1,18 @@
+# Solo código: nada de videos, imágenes, audio ni intermedios
+node_modules/
+out/
+estudio/public/
+frames/
+stills/
+rec/
+rec-*/
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp

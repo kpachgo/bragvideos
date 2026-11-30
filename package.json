@@ -1,0 +1,21 @@
+{
+  "name": "bragvideos",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "predev": "node enlaces.mjs",
+    "dev": "remotion studio estudio/index.jsx",
+    "render": "node render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@remotion/cli": "4.0.535",
+    "puppeteer-core": "^22.15.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.535"
+  }
+}

@@ -1,0 +1,1 @@
+Registra a cada doctora con su firma y su sello, y créale su usuario desde Ajustes (solo el administrador puede). Ella entra, ve solo lo suyo y aprueba sus tratamientos uno por uno o todos de una vez: su firma y su sello quedan en cada cita del expediente. Sin firmar un solo papel.
